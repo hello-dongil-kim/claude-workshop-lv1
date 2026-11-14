@@ -228,8 +228,8 @@ Anthropic의 Claude는 3가지 인터페이스로 제공된다. "assistant → a
 | **작업 방식** | 1 프롬프트 → 1 응답 | 목표 입력 → 완성된 산출물 | 목표 입력 → 완성된 프로젝트 |
 | **기술 수준** | 없어도 됨 | 없어도 됨 | 터미널 기초 필요 |
 | **메모리** | 메모리 기능 (설정에서 켜고 끔) | 지속적 (대화 기록 유지) | Memory + CLAUDE.md |
-| **컴퓨터 제어** | 불가 | 가능 (Pro/Max 베타) | 가능 |
-| **예약 작업** | 불가 | 가능 (반복/예약) | 가능 |
+| **컴퓨터 제어** | 불가 | 가능 (Pro/Max/Ultra, 베타. Team·Enterprise 미지원) | 가능 (데스크톱 앱 Code 탭, Pro/Max/Ultra) |
+| **예약 작업** | — (Cowork 기능. Chat과 Cowork가 합쳐진 새 화면에서는 대화에서 만들 수 있다) | 가능 (반복/예약, 유료 플랜) | 가능 |
 | **대상** | 모든 사람 | 비개발 지식 노동자 | 개발자 + **비개발자도 확장 가능** |
 
 **Code의 권한 모드 — 안전하게 시작하기** *(권한 모드는 Claude Code 기능이라 지금 앱에서는 보이지 않고, 개념만 익힙니다. 실제 전환·체험은 Part 11과 Lv.2에서 합니다.)*
@@ -432,8 +432,8 @@ Claude 앱에서 같은 내용을 두 번 시켜, 출력 길이(=토큰)가 어�
 | 플랜 | 데이터 보호 수준 |
 | ---- | ---------------- |
 | Pro/Max/Ultra | '모델 개선에 데이터 사용' 설정이 켜져 있으면 대화가 학습에 쓰인다. 끄면 학습에 쓰이지 않고 보관 기간도 짧아진다(2026-11 Claude Code 문서 기준 30일. 세부 조건은 공식 정책 페이지를 확인한다). 대화 기록은 삭제 가능 |
-| Team | 기본적으로 학습에 쓰지 않음. 팀 관리자 제어. 데이터 격리 |
-| Enterprise | 전용 인스턴스, SSO, 감사 로그, 커스텀 보관 정책 |
+| Team | 기본적으로 학습에 쓰지 않음. 중앙 결제·관리, SSO |
+| Enterprise | Team 기능 + SCIM, 감사 로그, 커스텀 보관 정책, IP 허용 목록 |
 
 > **참고:** 보관 기간 등 구체적 수치는 변경될 수 있으니 공식 정책 페이지에서 최신 내용을 확인하자.
 
@@ -878,7 +878,7 @@ cd ..
 
 ### EXPLAIN
 
-> 📌 **변동 정보 (최종 확인: 2026-06-14)** — 아래 설치 명령어·요구 버전·설치 방법은 바뀔 수 있습니다. 실행 전 공식 문서(https://docs.claude.com/en/docs/claude-code/setup)에서 최신 명령어를 확인하세요.
+> 📌 **변동 정보 (최종 확인: 2026-06-14)** — 아래 설치 명령어·요구 버전·설치 방법은 바뀔 수 있습니다. 실행 전 공식 문서(https://code.claude.com/docs/en/setup)에서 최신 명령어를 확인하세요.
 
 Claude Code는 터미널에서 한 줄 명령어로 설치할 수 있다.
 
@@ -923,7 +923,7 @@ irm https://claude.ai/install.ps1 | iex
 
 > **안전 확인:** 위 명령은 공식 도메인(`claude.ai`)에서 받은 것인지 반드시 확인하자. 인터넷에서 받은 `curl ... | bash` / `irm ... | iex` 같은 한 줄 설치는 출처가 공식인지 확인한 뒤에만 실행한다.
 
-> **Windows:** 보안 경고가 뜨면 "실행" 또는 "허용"을 클릭. 위 방법이 안 될 경우 `https://claude.ai/download`에서 설치 파일(.exe)을 직접 다운로드.
+> **Windows:** 보안 경고가 뜨면 "실행" 또는 "허용"을 클릭. 위 방법이 안 될 경우 `https://claude.com/download`에서 설치 파일(.exe)을 직접 다운로드.
 
 **설치 확인:**
 
@@ -948,7 +948,7 @@ claude
 | `command not found: claude` | macOS | 터미널을 닫고 새로 열기. 그래도 안 되면 설치 폴더가 PATH에 없는 것이니 추가한다: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc` |
 | `'claude' is not recognized` | Windows | PowerShell을 닫고 새로 열기. 그래도 안 되면 설치 폴더(`%USERPROFILE%\.local\bin`)를 사용자 PATH에 추가한 뒤 PowerShell을 다시 열고 `claude --version`으로 확인한다. 추가 방법은 공식 문서의 설치 문제 해결을 따른다 |
 | 설치 중 권한 오류 | macOS | 설치 폴더의 소유권을 고친 뒤 설치 명령을 다시 실행: `sudo mkdir -p ~/.local/bin && sudo chown -R $(whoami) ~/.local` (설치 스크립트 자체를 `sudo`로 돌리지 않는다) |
-| `실행 정책` 오류 | Windows | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 실행 후 재시도 |
+| `실행 정책` 오류 (`running scripts is disabled`) | Windows, npm으로 설치한 경우만 | npm 대신 위의 PowerShell 설치 명령으로 다시 설치. 또는 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` 실행 후 재시도 (PowerShell 한 줄 설치에서는 이 오류가 나지 않는다) |
 | 로그인 브라우저가 안 열림 | 공통 | 터미널에 표시된 URL을 직접 복사해서 브라우저에 붙여넣기 |
 
 ### EXECUTE
@@ -987,8 +987,8 @@ claude
 ```
 
 - 브라우저에서 인증 완료 후 터미널로 돌아오기
-- "Welcome to Claude Code!" 메시지가 보이면 성공
-- `exit` 또는 `/exit`으로 종료
+- 버전·모델·작업 폴더가 위에 표시된 입력 프롬프트가 나오면 성공
+- `/exit`(또는 `/quit`)을 입력하거나 Ctrl+D를 두 번 눌러 종료
 
 > ✅ **이렇게 되면 성공:** `claude --version`이 버전 번호(예: `2.x.x`)를 출력하면 설치 성공. 이어서 `claude` 실행 후 환영 메시지가 보이면 로그인까지 완료.
 
@@ -1049,7 +1049,7 @@ Claude Code는 **4가지 환경**에서 사용할 수 있다:
 | --- | ---- |
 | **VS Code** (1순위 추천) | 무료, 가장 넓은 생태계, Claude Code 공식 지원 |
 | Cursor | AI 코딩 특화, VS Code 기반 |
-| Google Antigravity | AI 친화적, VS Code 기반 |
+| 그 밖의 VS Code 기반 IDE (Google Antigravity 등) | 공식 문서에 이름은 없다. Extensions에서 'Claude Code'를 검색하거나 Open VSX Registry에서 설치한다. 안 되면 통합 터미널에서 `claude` 실행 |
 
 **IDE Extension 설치 순서:**
 
@@ -1058,7 +1058,7 @@ Claude Code는 **4가지 환경**에서 사용할 수 있다:
 3. "Claude Code" 검색 → **Anthropic**이 게시자인 항목 → **Install**
 4. 설치 완료 → 좌측 사이드바에 **Claude 아이콘** 표시
 
-> **IDE 없이 시작하고 싶다면:** 데스크톱 앱(`https://claude.ai/download`)을 설치해 Code 탭을 쓰면 된다. 웹 앱(`claude.ai/code`)은 GitHub 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못하고, 내 PC의 설정과 플러그인도 불러오지 않는다. 이 워크숍의 화면 안내와 성공 기준은 IDE 기준이다. 데스크톱 앱의 Code 탭으로도 따라올 수 있지만, 메뉴 위치는 직접 찾아야 한다.
+> **IDE 없이 시작하고 싶다면:** 데스크톱 앱(`https://claude.com/download`)을 설치해 Code 탭을 쓰면 된다. 웹 앱(`claude.ai/code`)은 GitHub 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못하고, 내 PC의 설정과 플러그인도 불러오지 않는다. 이 워크숍의 화면 안내와 성공 기준은 IDE 기준이다. 데스크톱 앱의 Code 탭으로도 따라올 수 있지만, 메뉴 위치는 직접 찾아야 한다.
 
 ### EXECUTE
 

@@ -59,7 +59,7 @@
 | 인터넷 | 필요 |
 
 > **Part 8~10(환경 세팅)에서 추가로 필요:**
-> - IDE: VS Code (권장), Cursor, Google Antigravity 등
+> - IDE: VS Code (권장), Cursor. 그 밖의 VS Code 기반 IDE는 Open VSX에서 설치
 > - 터미널: macOS 터미널 또는 Windows PowerShell (기본 내장)
 
 ---
