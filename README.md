@@ -1,9 +1,10 @@
 # Claude Workshop Lv.1 — Claude Code를 시작하기 전에
 
-> **대상:** Claude 유료 구독자 (Pro/Max/Teams/Enterprise) + Claude 앱 사용 경험자
+> **대상:** Claude 유료 구독자 (Pro/Max/Ultra/Team/Enterprise) + Claude 앱 사용 경험자
 > **전제:** Claude Code는 모르는 상태. 터미널 경험 없어도 OK
 > **총 소요:** 약 100분 (12파트)
 > **핵심 메타포:** AI 도구 선택부터 Claude Code 설치·첫 대화까지
+> **시리즈 위치:** [로드맵](https://github.com/hello-dongil-kim/claude-workshop) · **Lv.1(앱 기초) ← 이 워크샵** → Lv.2(Claude Code 확장) → Lv.3(업무 자동화) → Lv.4(팀으로 넘기기) · 선택 분기: Obsidian(두 번째 뇌 I) → Knowledge(두 번째 뇌 II)
 
 ---
 
@@ -24,7 +25,7 @@
 | ❌ DON'T | **Plan Mode 건너뛰고 바로 실행** | 복잡한 작업일수록 잘못된 수정 위험 큼 |
 | ❌ DON'T | **Claude의 수치·통계를 검증 없이 사용** | 재무 수치, 법률 사안은 반드시 전문가 확인 |
 | ❌ DON'T | **Bypass permissions를 기본 모드로 사용** | 모든 작업 자동 승인 → 되돌리기 어려운 변경 발생 |
-| ❌ DON'T | **초보자가 굳이 npm 방식으로 설치** | npm도 지원되지만 Node.js 필요·수동 업데이트. 네이티브 설치(curl/PowerShell)가 더 간편 |
+| ❌ DON'T | **초보자가 굳이 npm 방식으로 설치** | npm도 지원되지만 Node.js 22+ 필요·권한 문제 잦음. 네이티브 설치(curl/PowerShell)가 더 간편 |
 
 ---
 
@@ -52,7 +53,7 @@
 
 | 항목 | 요구사항 |
 | ---- | -------- |
-| Claude 구독 | Pro, Max, Teams, Enterprise 중 하나 |
+| Claude 구독 | Pro, Max, Ultra, Team, Enterprise 중 하나 |
 | Claude 앱 | claude.ai (웹) 또는 데스크톱 앱 접속 가능 |
 | OS | macOS 13.0+ / Windows 10 (1809)+ |
 | 인터넷 | 필요 |
@@ -96,9 +97,9 @@ Part 3. 환경 세팅 (~30분)        Part 4. 첫 실습 + 연결 (~20분)
 | Part | 주제 | 핵심 한 줄 |
 | ---- | ---- | ---------- |
 | **1** | AI 핵심 용어 | LLM, 토큰, 컨텍스트 윈도우, 프롬프트, 할루시네이션 |
-| **2** | Claude 제품 라인업 | Chat/Cowork/Code 판단 + 사용 환경 4가지 + 권한 모드 4단계 |
+| **2** | Claude 제품 라인업 | Chat/Cowork/Code 판단 + 사용 환경 4가지 + 권한 모드 5가지 |
 | **3** | 컨텍스트 윈도우와 토큰 | 대화가 길수록 비용↑ 품질↓. `/clear`·`/compact` 관리 전략 |
-| **4** | 보안과 프라이버시 | 유료 플랜은 학습 미사용. 민감 데이터 익명화 |
+| **4** | 보안과 프라이버시 | 개인 플랜(Pro/Max/Ultra)은 설정에 따라 학습에 쓰임. 민감 데이터 익명화 |
 | **5** | 프롬프트 잘 쓰는 법 | 8가지 재료 + ODAF 실전 공식 |
 | **6** | 산출물 포맷 전략 | md/csv가 최적. 마크다운 기초 문법 5가지 |
 | **7** | 토큰 아끼는 실전 팁 | 새 세션 + 출력 길이 지정 = 비용 절감 (사례에 따라 절반 수준까지) |
@@ -190,8 +191,8 @@ Claude Code 설치                → MCP로 외부 도구 연결
 | ---- | ---- |
 | Claude 앱에 파일 첨부가 안 됨 | 파일을 드래그 앤 드롭하거나, 클립 아이콘으로 첨부 |
 | 튜터가 퀴즈를 바로 냄 | "STOP PROTOCOL을 따라줘"라고 리마인드 |
-| Part 9 설치 후 `command not found` | 터미널을 닫고 새로 열기 |
-| npm 방식으로 설치함 | 정상 지원 방식이라 그대로 써도 됨. 단 Node.js 필요·수동 업데이트라 초보자는 네이티브 설치 권장 |
+| Part 9 설치 후 `command not found` | 터미널을 닫고 새로 열기. 그래도 안 되면 `~/.local/bin`을 PATH에 추가 (Part 9 "자주 발생하는 문제" 표 참고) |
+| npm 방식으로 설치함 | 정상 지원 방식이라 그대로 써도 됨. 단 Node.js 22+가 필요하고 권한 문제가 잦아 초보자는 네이티브 설치 권장 |
 | 파트를 건너뛰고 싶음 | 시작 시 원하는 파트 번호를 말하면 됨 |
 
 ---
