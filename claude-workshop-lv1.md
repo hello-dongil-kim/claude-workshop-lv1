@@ -227,7 +227,7 @@ Anthropic의 Claude는 3가지 인터페이스로 제공된다. "assistant → a
 | **파일 접근** | 수동 업로드만 | 로컬 폴더 직접 읽기/쓰기 | 전체 파일시스템 접근 |
 | **작업 방식** | 1 프롬프트 → 1 응답 | 목표 입력 → 완성된 산출물 | 목표 입력 → 완성된 프로젝트 |
 | **기술 수준** | 없어도 됨 | 없어도 됨 | 터미널 기초 필요 |
-| **메모리** | 세션 내에서만 | 지속적 (대화 기록 유지) | Memory + CLAUDE.md |
+| **메모리** | 메모리 기능 (설정에서 켜고 끔) | 지속적 (대화 기록 유지) | Memory + CLAUDE.md |
 | **컴퓨터 제어** | 불가 | 가능 (Pro/Max 베타) | 가능 |
 | **예약 작업** | 불가 | 가능 (반복/예약) | 가능 |
 | **대상** | 모든 사람 | 비개발 지식 노동자 | 개발자 + **비개발자도 확장 가능** |
@@ -947,7 +947,7 @@ claude
 | ---- | -- | ---- |
 | `command not found: claude` | macOS | 터미널을 닫고 새로 열기. 그래도 안 되면 설치 폴더가 PATH에 없는 것이니 추가한다: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc` |
 | `'claude' is not recognized` | Windows | PowerShell을 닫고 새로 열기. 그래도 안 되면 설치 폴더(`%USERPROFILE%\.local\bin`)를 사용자 PATH에 추가한 뒤 PowerShell을 다시 열고 `claude --version`으로 확인한다. 추가 방법은 공식 문서의 설치 문제 해결을 따른다 |
-| 설치 중 권한 오류 | macOS | `sudo` 붙이기: `curl -fsSL https://claude.ai/install.sh \| sudo bash` (sudo는 시스템 전체 권한이니, 신뢰할 수 있는 공식 명령에만 사용) |
+| 설치 중 권한 오류 | macOS | 설치 폴더의 소유권을 고친 뒤 설치 명령을 다시 실행: `sudo mkdir -p ~/.local/bin && sudo chown -R $(whoami) ~/.local` (설치 스크립트 자체를 `sudo`로 돌리지 않는다) |
 | `실행 정책` 오류 | Windows | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 실행 후 재시도 |
 | 로그인 브라우저가 안 열림 | 공통 | 터미널에 표시된 URL을 직접 복사해서 브라우저에 붙여넣기 |
 
