@@ -238,7 +238,7 @@ Anthropic의 Claude는 3가지 인터페이스로 제공된다. "assistant → a
 | ---- | ---- | --------- |
 | **Plan mode** | 읽기만 가능, 변경 불가 | 탐색·분석, 전략 수립 |
 | **Manual** | 매 작업마다 허락 요청 | **초보자에게 추천** |
-| **Edit automatically** (데스크톱 앱: Accept edits) | 파일 수정은 자동, 명령 실행은 허락 | 익숙해진 후 |
+| **Edit automatically** (데스크톱 앱: Accept edits) | 파일 수정과 작업 폴더 안의 일부 파일 명령(폴더 만들기·옮기기·지우기)은 자동, 그 밖의 명령 실행은 허락 | 익숙해진 후 |
 | **Auto** | 분류기가 작업을 검토해 안전한 것은 자동 진행 | 익숙해진 후 |
 | **Bypass permissions** | 모든 작업 자동 승인 | 사용 비권장 (되돌리기 어려움) |
 
@@ -285,7 +285,7 @@ Anthropic의 Claude는 3가지 인터페이스로 제공된다. "assistant → a
 | B | 내 컴퓨터의 파일을 직접 읽고, 만들고, 수정할 수 있다 |
 | C | 더 최신 정보를 알고 있다 |
 
-**정답:** B — Chat은 대화창에 텍스트를 출력하고, Cowork는 데스크톱 앱에서 작업하지만, Code는 사용자의 로컬 파일시스템 전체에 직접 접근하여 파일을 만들고 수정한다. 이것이 "내 컴퓨터에 상주하는 전담 팀원" 비유의 핵심이다.
+**정답:** B — Chat은 대화창에 텍스트를 출력한다. Cowork도 허용한 폴더의 파일을 다루지만 맡긴 일을 따로 처리해 결과를 돌려주는 방식이다. Code(IDE·터미널·데스크톱 앱의 Code 탭)는 내가 연 폴더 안에서 파일을 직접 읽고 만들고 수정하며 나와 함께 일한다. (웹의 Code는 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못한다.) 이것이 "내 컴퓨터에 상주하는 전담 팀원" 비유의 핵심이다.
 - A 오답 이유: 대화 길이는 컨텍스트 윈도우 문제이지, Code만의 본질적 차이가 아니다.
 - C 오답 이유: 최신 정보 여부는 세 모드 공통 한계(웹 검색 도구 연결 시 보완)이지, Code의 차별점이 아니다.
 
@@ -431,7 +431,7 @@ Claude 앱에서 같은 내용을 두 번 시켜, 출력 길이(=토큰)가 어�
 
 | 플랜 | 데이터 보호 수준 |
 | ---- | ---------------- |
-| Pro/Max/Ultra | '모델 개선에 데이터 사용' 설정이 켜져 있으면 대화가 학습에 쓰인다. 끄면 학습에 쓰이지 않고 보관 기간도 짧아진다(2026-11 기준 30일). 대화 기록은 삭제 가능 |
+| Pro/Max/Ultra | '모델 개선에 데이터 사용' 설정이 켜져 있으면 대화가 학습에 쓰인다. 끄면 학습에 쓰이지 않고 보관 기간도 짧아진다(2026-11 Claude Code 문서 기준 30일. 세부 조건은 공식 정책 페이지를 확인한다). 대화 기록은 삭제 가능 |
 | Team | 기본적으로 학습에 쓰지 않음. 팀 관리자 제어. 데이터 격리 |
 | Enterprise | 전용 인스턴스, SSO, 감사 로그, 커스텀 보관 정책 |
 
@@ -946,7 +946,7 @@ claude
 | 증상 | OS | 해결 |
 | ---- | -- | ---- |
 | `command not found: claude` | macOS | 터미널을 닫고 새로 열기. 그래도 안 되면 설치 폴더가 PATH에 없는 것이니 추가한다: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc` |
-| `'claude' is not recognized` | Windows | PowerShell을 닫고 새로 열기 |
+| `'claude' is not recognized` | Windows | PowerShell을 닫고 새로 열기. 그래도 안 되면 설치 폴더(`%USERPROFILE%\.local\bin`)를 사용자 PATH에 추가한 뒤 PowerShell을 다시 열고 `claude --version`으로 확인한다. 추가 방법은 공식 문서의 설치 문제 해결을 따른다 |
 | 설치 중 권한 오류 | macOS | `sudo` 붙이기: `curl -fsSL https://claude.ai/install.sh \| sudo bash` (sudo는 시스템 전체 권한이니, 신뢰할 수 있는 공식 명령에만 사용) |
 | `실행 정책` 오류 | Windows | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 실행 후 재시도 |
 | 로그인 브라우저가 안 열림 | 공통 | 터미널에 표시된 URL을 직접 복사해서 브라우저에 붙여넣기 |
@@ -1058,7 +1058,7 @@ Claude Code는 **4가지 환경**에서 사용할 수 있다:
 3. "Claude Code" 검색 → **Anthropic**이 게시자인 항목 → **Install**
 4. 설치 완료 → 좌측 사이드바에 **Claude 아이콘** 표시
 
-> **IDE 없이 시작하고 싶다면:** 데스크톱 앱(`https://claude.ai/download`)을 설치해 Code 탭을 쓰면 된다. 웹 앱(`claude.ai/code`)은 GitHub 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못하고, 내 PC의 설정과 플러그인도 불러오지 않는다. 이 워크숍은 IDE 또는 데스크톱 앱의 Code 탭 기준으로 진행한다.
+> **IDE 없이 시작하고 싶다면:** 데스크톱 앱(`https://claude.ai/download`)을 설치해 Code 탭을 쓰면 된다. 웹 앱(`claude.ai/code`)은 GitHub 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못하고, 내 PC의 설정과 플러그인도 불러오지 않는다. 이 워크숍의 화면 안내와 성공 기준은 IDE 기준이다. 데스크톱 앱의 Code 탭으로도 따라올 수 있지만, 메뉴 위치는 직접 찾아야 한다.
 
 ### EXECUTE
 
@@ -1369,7 +1369,7 @@ Lv.1에서 배운 내용을 바탕으로, 내 업무에 Claude Code를 활용할
 
 | 용어 | 설명 |
 | ---- | ---- |
-| **권한 모드** | Claude Code의 작업 허용 범위 설정. Plan mode → Manual → Edit automatically → Auto → Bypass 순으로 권한이 넓어짐 |
+| **권한 모드** | Claude Code의 작업 허용 범위 설정. Plan mode(읽기만) / Manual(매번 사람이 허락) / Edit automatically(파일 수정은 자동) / Auto(분류기가 검토해 진행) / Bypass(모두 자동 승인). 단순한 넓고 좁음의 순서가 아니라 누가 무엇을 승인하느냐가 다르다 |
 | **마크다운** | `.md` 확장자. 간단한 문법으로 구조화된 문서를 작성하는 포맷 |
 | **메모리** | Claude Code가 대화에서 배운 내용을 세션 간 자동 기억하는 시스템. `/memory`로 관리 |
 | **컨텍스트 윈도우** | AI가 한 대화에서 기억할 수 있는 총 토큰 용량 |
