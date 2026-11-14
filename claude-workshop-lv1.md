@@ -167,11 +167,11 @@ Anthropic의 Claude는 3가지 인터페이스로 제공된다. "assistant → a
 | 방식 | 설명 | 추천 대상 |
 | ---- | ---- | --------- |
 | **IDE Extension** (이 워크숍 기준) | VS Code 등에 설치. 파일 변경을 실시간으로 보면서 대화 | 일상적인 작업 전반 |
-| **데스크톱 앱** | 독립 실행 앱 (macOS/Windows, Linux 베타). Chat/Code/Cowork 3탭 제공 | IDE가 익숙하지 않은 경우 |
-| **웹 앱** | claude.ai/code 접속. GitHub 저장소 기반 클라우드 세션 (내 PC 폴더는 직접 다루지 못함) | 저장소 작업을 설치 없이 할 때 |
+| **데스크톱 앱** | 독립 실행 앱 (macOS/Windows, Linux 베타). Chat/Code/Cowork 제공 | IDE가 익숙하지 않은 경우 |
+| **웹 앱** | claude.ai/code 접속. 웹에서 새로 시작한 세션은 GitHub 저장소 기반 클라우드 세션 (내 PC 폴더는 직접 다루지 못함) | 저장소 작업을 설치 없이 할 때 |
 | **터미널 CLI** | 터미널에서 `claude` 명령으로 실행 | 자동화 연동 |
 
-> **데스크톱 앱의 3탭:** Chat(파일 없이 일반 대화), Code(폴더를 열고 파일 직접 읽기/수정 — 주로 사용), Cowork(클라우드 VM에서 Claude가 백그라운드 독립 작업)
+> **데스크톱 앱의 3탭:** Chat(파일 없이 일반 대화), Code(폴더를 열고 파일 직접 읽기/수정 — 주로 사용), Cowork(클라우드 VM에서 Claude가 백그라운드 독립 작업). 계정에 따라 Chat과 Cowork가 하나로 합쳐진 새 화면이 보일 수 있다. 그때는 탭 구성이 이 설명과 다르다.
 
 **30초 데모: Code를 쓰면 이렇게 된다**
 
@@ -277,7 +277,7 @@ Anthropic의 Claude는 3가지 인터페이스로 제공된다. "assistant → a
 
 ### QUIZ
 
-**문제 1 (회상):** Claude Code가 Chat/Cowork와 근본적으로 다른 점은?
+**문제 1 (회상):** Claude Code가 Chat과 근본적으로 다른 점은?
 
 | 선택지 | 내용 |
 | ------ | ---- |
@@ -285,7 +285,7 @@ Anthropic의 Claude는 3가지 인터페이스로 제공된다. "assistant → a
 | B | 내 컴퓨터의 파일을 직접 읽고, 만들고, 수정할 수 있다 |
 | C | 더 최신 정보를 알고 있다 |
 
-**정답:** B — Chat은 대화창에 텍스트를 출력한다. Cowork도 허용한 폴더의 파일을 다루지만 맡긴 일을 따로 처리해 결과를 돌려주는 방식이다. Code(IDE·터미널·데스크톱 앱의 Code 탭)는 내가 연 폴더 안에서 파일을 직접 읽고 만들고 수정하며 나와 함께 일한다. (웹의 Code는 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못한다.) 이것이 "내 컴퓨터에 상주하는 전담 팀원" 비유의 핵심이다.
+**정답:** B — Chat은 대화창에 텍스트를 출력한다. Cowork도 허용한 폴더의 파일을 다루지만 맡긴 일을 따로 처리해 결과를 돌려주는 방식이다. Code(IDE·터미널·데스크톱 앱의 Code 탭)는 내가 연 폴더 안에서 파일을 직접 읽고 만들고 수정하며 나와 함께 일한다. (웹에서 새로 시작한 Code 세션은 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못한다.) 이것이 "내 컴퓨터에 상주하는 전담 팀원" 비유의 핵심이다.
 - A 오답 이유: 대화 길이는 컨텍스트 윈도우 문제이지, Code만의 본질적 차이가 아니다.
 - C 오답 이유: 최신 정보 여부는 세 모드 공통 한계(웹 검색 도구 연결 시 보완)이지, Code의 차별점이 아니다.
 
@@ -898,7 +898,7 @@ Claude Code는 터미널에서 한 줄 명령어로 설치할 수 있다.
 | ---- | -- | ------ | ------- | ------------- |
 | **네이티브 (권장)** | macOS | `curl -fsSL https://claude.ai/install.sh \| bash` | 불필요 | 자동 |
 | **PowerShell (권장)** | Windows | `irm https://claude.ai/install.ps1 \| iex` | 불필요 | 자동 |
-| 데스크톱 앱 | macOS/Windows (Linux 베타) | `https://claude.com/download` | 불필요 | 자동 |
+| 데스크톱 앱 | macOS/Windows (Linux 베타) | `https://claude.com/download` | 불필요 | 자동 (Linux 베타는 공식 문서의 업데이트 안내를 따른다) |
 | Homebrew | macOS | `brew install --cask claude-code` | 불필요 | 수동 |
 | WinGet | Windows | `winget install Anthropic.ClaudeCode` | 불필요 | 수동 |
 | npm (대안) | 전체 | `npm install -g @anthropic-ai/claude-code` | 필요 (Node.js 22+) | 자동 |
@@ -923,7 +923,7 @@ irm https://claude.ai/install.ps1 | iex
 
 > **안전 확인:** 위 명령은 공식 도메인(`claude.ai`)에서 받은 것인지 반드시 확인하자. 인터넷에서 받은 `curl ... | bash` / `irm ... | iex` 같은 한 줄 설치는 출처가 공식인지 확인한 뒤에만 실행한다.
 
-> **Windows:** 보안 경고가 뜨면 "실행" 또는 "허용"을 클릭. 위 방법이 안 될 경우 `https://claude.com/download`에서 설치 파일(.exe)을 직접 다운로드.
+> **Windows:** 보안 경고가 뜨면 "실행" 또는 "허용"을 클릭. 위 방법이 안 될 경우 WinGet(`winget install Anthropic.ClaudeCode`)으로 설치한다. `https://claude.com/download`의 설치 파일(.exe)은 데스크톱 앱이라, 아래 `claude --version` 확인에 쓰는 터미널 명령과는 별개다.
 
 **설치 확인:**
 
@@ -1030,7 +1030,7 @@ Claude Code는 **4가지 환경**에서 사용할 수 있다:
 | ---- | ---- | --------- |
 | **IDE Extension** (1순위 추천) | VS Code 등에 설치. 파일 변경을 실시간으로 보면서 대화 | 일상적인 작업 전반 |
 | **데스크톱 앱** | 독립 실행 앱 (macOS/Windows, Linux 베타). IDE 없이도 사용 가능 | IDE가 익숙하지 않은 경우 |
-| **웹 앱** | claude.ai/code에서 브라우저로 접속. GitHub 저장소 기반 클라우드 세션 (내 PC 폴더는 직접 다루지 못함) | 저장소 작업을 설치 없이 할 때 |
+| **웹 앱** | claude.ai/code에서 브라우저로 접속. 웹에서 새로 시작한 세션은 GitHub 저장소 기반 클라우드 세션 (내 PC 폴더는 직접 다루지 못함) | 저장소 작업을 설치 없이 할 때 |
 | **터미널 CLI** | 터미널에서 `claude` 명령으로 실행 | 가볍게 쓸 때, 자동화 연동 |
 
 이 워크숍에서는 **IDE Extension**을 기준으로 진행한다. 파일 생성·수정을 에디터에서 바로 확인할 수 있어 가장 편리하기 때문이다.
@@ -1058,7 +1058,7 @@ Claude Code는 **4가지 환경**에서 사용할 수 있다:
 3. "Claude Code" 검색 → **Anthropic**이 게시자인 항목 → **Install**
 4. 설치 완료 → 좌측 사이드바에 **Claude 아이콘** 표시
 
-> **IDE 없이 시작하고 싶다면:** 데스크톱 앱(`https://claude.com/download`)을 설치해 Code 탭을 쓰면 된다. 웹 앱(`claude.ai/code`)은 GitHub 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못하고, 내 PC의 설정과 플러그인도 불러오지 않는다. 이 워크숍의 화면 안내와 성공 기준은 IDE 기준이다. 데스크톱 앱의 Code 탭으로도 따라올 수 있지만, 메뉴 위치는 직접 찾아야 한다.
+> **IDE 없이 시작하고 싶다면:** 데스크톱 앱(`https://claude.com/download`)을 설치해 Code 탭을 쓰면 된다. 웹 앱(`claude.ai/code`)에서 새로 시작한 세션은 GitHub 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못하고, 내 PC의 설정과 플러그인도 불러오지 않는다. 이 워크숍의 화면 안내와 성공 기준은 IDE 기준이다. 데스크톱 앱의 Code 탭으로도 따라올 수 있지만, 메뉴 위치는 직접 찾아야 한다.
 
 ### EXECUTE
 

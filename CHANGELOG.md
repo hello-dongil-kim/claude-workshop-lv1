@@ -12,7 +12,9 @@
 - `/recap`은 현재 세션 한 줄 요약(이전 대화 이어가기는 `/resume`), `/cost` → `/usage`(별칭 `/cost`)
 - npm 설치: Node.js 22+ 필요, 자동 업데이트 됨 (Part 9 표·퀴즈 1 해설·README)
 - `command not found`: 새 터미널로 안 되면 `~/.local/bin`을 PATH에 추가 (Part 9 표·퀴즈 2·README)
-- 웹 앱(`claude.ai/code`)은 GitHub 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못함 ("기능은 동일" 삭제)
+- 웹 앱(`claude.ai/code`)에서 새로 시작한 세션은 GitHub 저장소 기반 클라우드 세션이라 내 PC 폴더를 직접 다루지 못함 ("기능은 동일" 삭제)
+- Windows 설치 실패 시 대안을 WinGet으로 정정 (데스크톱 앱 설치 파일은 터미널 명령과 별개)
+- Part 3 퀴즈 1번의 비교 대상을 Chat으로 좁힘 (해설과 모순 해소), 데스크톱 앱 탭 설명에 통합 화면 단서 추가
 - Cowork 실행 환경: 데스크톱(macOS/Windows, Linux 베타)·웹·모바일. 데스크톱 앱 Linux 베타 표기
 - 플랜 이름: Teams → Team, Ultra 추가
 - 모델·슬래시 명령어 변동 정보 박스의 최종 확인일을 2026-11-14로 갱신
